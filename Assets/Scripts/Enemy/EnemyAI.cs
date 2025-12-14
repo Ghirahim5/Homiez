@@ -103,10 +103,6 @@ public class EnemyAI : MonoBehaviour
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
         }
-        foreach (var col in RagdollColliders)
-        {
-            col.enabled = false;
-        }
         StartRagdoll = false;
 
         attackHitbox = AttackHitbox ? AttackHitbox : GetComponent<Collider>();
@@ -153,5 +149,31 @@ public class EnemyAI : MonoBehaviour
             return (hit.mask & crouchAreaMask) != 0;
         }
         return false;
+    }
+    public void OnHit(RaycastHit hit)
+    {
+        //Transform hitBone = hit.transform;
+        Rigidbody boneRb = hit.rigidbody;
+        //Vector3 hitPoint = hit.point;
+        Vector3 hitDirection = -hit.normal;  // bullet direction
+
+        StartRagdoll = true;
+
+        animator.enabled = false;
+        mainRigidbody.isKinematic = true;
+        mainCollider.enabled = false;
+        enemyAgent.isStopped = true;
+
+        foreach (var rigidbody in RagdollRigidbodies)
+        {
+            rigidbody.useGravity = true;
+            rigidbody.isKinematic = false;
+        }
+
+        boneRb.AddForce(hitDirection * 10, ForceMode.Impulse);
+        foreach (var rb in RagdollRigidbodies)
+        {
+            rb.AddForce(hitDirection * 10 * 0.5f, ForceMode.Impulse);
+        }
     }
 }

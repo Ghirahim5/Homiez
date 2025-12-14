@@ -18,18 +18,21 @@ public class PlayerInputHandler : MonoBehaviour
     [SerializeField] private string jump = "Jump";
     [SerializeField] private string sprint = "Sprint";
     [SerializeField] private string crouch = "Crouch";
+    [SerializeField] private string shoot = "Shoot";
 
     private InputAction movementAction;
     private InputAction rotationAction;
     private InputAction jumpAction;
     private InputAction sprintAction;
     private InputAction crouchAction;
+    private InputAction shootAction;
 
     public Vector2 MovementInput {  get; private set; }
     public Vector2 RotationInput {  get; private set; }
     public bool JumpTriggered {  get; private set; }
     public bool SprintTriggered {  get; private set; }
     public bool CrouchTriggered { get; private set; }
+    public bool ShootTriggered { get; private set; }
 
 
     private void Awake()
@@ -41,6 +44,7 @@ public class PlayerInputHandler : MonoBehaviour
         jumpAction = mapReference.FindAction(jump);
         sprintAction = mapReference.FindAction(sprint);
         crouchAction = mapReference.FindAction(crouch);
+        shootAction = mapReference.FindAction(shoot);
 
         SubscribeActionValuesToInputEvents();
     }
@@ -61,6 +65,9 @@ public class PlayerInputHandler : MonoBehaviour
 
         crouchAction.performed += inputInfo => CrouchTriggered = true;
         crouchAction.canceled += inputInfo => CrouchTriggered = false;
+
+        shootAction.performed += inputInfo => ShootTriggered = true;
+        shootAction.canceled += inputInfo => ShootTriggered = false;
     }
 
     private void OnEnable()
